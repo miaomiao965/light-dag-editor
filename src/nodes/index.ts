@@ -4,7 +4,7 @@
  */
 import { helloNode } from './hello'
 import { printNode } from './print'
-import { getNodeDefinition, registerNode, type AnyNodeDefinition } from './registry'
+import { registerBuiltinNodes, registerNode, type AnyNodeDefinition } from './registry'
 
 /** 所有内置节点 */
 export const builtinNodes: readonly AnyNodeDefinition[] = [helloNode, printNode]
@@ -17,9 +17,5 @@ export { getNodeDefinition, hasNodeType, listNodeDefinitions, unregisterNode } f
 export type { AnyNodeDefinition } from './registry'
 export { registerNode }
 
-for (const node of builtinNodes) {
-  // 加一层判断，避免重复注册报错（例如测试里手动注册过同名节点）
-  if (!getNodeDefinition(node.type)) {
-    registerNode(node)
-  }
-}
+// 开发时这个模块会被热更新反复加载，registerBuiltinNodes 会用新定义覆盖旧定义
+registerBuiltinNodes(builtinNodes)

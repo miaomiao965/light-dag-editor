@@ -56,3 +56,30 @@ export function hasNodeType(type: string): boolean {
 export function listNodeDefinitions(): AnyNodeDefinition[] {
   return [...registry.values()]
 }
+
+/** 当前内置节点占用的类型。记下来是为了内置节点有增减时能清理干净 */
+let builtinTypes: string[] = []
+
+/**
+ * 注册（或替换）全部内置节点，供 nodes/index.ts 使用。
+ *
+ * 开发时 nodes/index.ts 会被开发服务器反复重新加载：每次都调用这个函数，
+ * 新的节点定义会覆盖同名的旧定义，已经删除的内置类型会被注销。
+ * 这样修改内置节点的代码后，不用刷新页面就能生效。
+ *
+ * 和 registerNode 不同，这里同名不报错，而是直接覆盖。
+ */
+export function registerBuiltinNodes(definitions: readonly AnyNodeDefinition[]): void {
+  const types = definitions.map((definition) => definition.type)
+
+  for (const type of builtinTypes) {
+    if (!types.includes(type)) {
+      registry.delete(type)
+    }
+  }
+  for (const definition of definitions) {
+    registry.set(definition.type, definition)
+  }
+
+  builtinTypes = types
+}

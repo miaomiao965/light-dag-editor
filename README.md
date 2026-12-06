@@ -258,6 +258,8 @@ registerNode({
 
 新增内置节点的做法：在 `src/nodes/` 下新建一个文件导出节点定义，然后加进 `src/nodes/index.ts` 的 `builtinNodes` 数组。
 
+开发时（`npm run dev`）保存代码后界面会自动更新：修改已有节点的执行逻辑立即生效；新建节点文件时页面会自动刷新一次，接进 `builtinNodes` 后新节点就出现在面板里。
+
 ### 6. JSON 导入导出
 
 流程数据（`FlowJSON`）的结构：
