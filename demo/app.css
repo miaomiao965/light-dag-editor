@@ -1,0 +1,285 @@
+/*
+ * 演示页的样式（页面外壳、工具栏、JSON 面板）。
+ * 画布本身的样式在 src/styles/dag-editor.css 里。
+ */
+
+:root {
+  color-scheme: light;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Roboto, sans-serif;
+  --app-text: #1f2329;
+  --app-text-muted: #7b818c;
+  --app-border: #e2e5ea;
+  --app-primary: #4f6bed;
+  --app-bg: #eef0f4;
+  --app-danger: #e5484d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-size: 14px;
+  color: var(--app-text);
+  background: var(--app-bg);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* ----- 顶部：标题 + 工具栏 ----- */
+
+.app__header {
+  display: flex;
+  flex: none;
+  gap: 16px;
+  align-items: center;
+  height: 58px;
+  padding: 0 16px 0 20px;
+  background: #fff;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.app__brand h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.app__brand p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--app-text-muted);
+}
+
+.app__toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.app__divider {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: var(--app-border);
+}
+
+.btn {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--app-text);
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+  background: #f6f7f9;
+  border-color: #cfd4dc;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.btn.is-active {
+  color: var(--app-primary);
+  background: rgba(79, 107, 237, 0.08);
+  border-color: var(--app-primary);
+}
+
+.btn--primary {
+  color: #fff;
+  background: var(--app-primary);
+  border-color: var(--app-primary);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: #3f5ae0;
+  border-color: #3f5ae0;
+}
+
+.btn--stop {
+  color: #fff;
+  background: var(--app-danger);
+  border-color: var(--app-danger);
+}
+
+.btn--stop:hover:not(:disabled) {
+  background: #d43c41;
+  border-color: #d43c41;
+}
+
+.btn--ghost {
+  height: 26px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--app-text-muted);
+  background: transparent;
+  border-color: transparent;
+}
+
+.btn--ghost:hover {
+  background: rgba(79, 107, 237, 0.08);
+  border-color: transparent;
+}
+
+/* ----- 中间：画布 + JSON 面板 ----- */
+
+.app__main {
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  min-height: 0;
+  padding: 12px;
+}
+
+.app__json {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 340px;
+  min-height: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+}
+
+.app__json-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 8px 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.app__json-code {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 12px 14px;
+  overflow: auto;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #334155;
+}
+
+.app__json-foot {
+  flex: none;
+  padding: 8px 14px;
+  font-size: 12px;
+  color: var(--app-text-muted);
+  border-top: 1px solid var(--app-border);
+}
+
+/* ----- 底部：状态栏 ----- */
+
+.app__footer {
+  display: flex;
+  flex: none;
+  gap: 20px;
+  align-items: center;
+  height: 36px;
+  padding: 0 20px;
+  font-size: 12px;
+  color: var(--app-text-muted);
+  background: #fff;
+  border-top: 1px solid var(--app-border);
+}
+
+.app__status {
+  font-weight: 500;
+  color: var(--app-text);
+}
+
+.app__status[data-status='running'] {
+  color: #3b82f6;
+}
+
+.app__status[data-status='success'] {
+  color: #16a34a;
+}
+
+.app__status[data-status='error'] {
+  color: var(--app-danger);
+}
+
+.app__legend {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.app__legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 8px;
+  background: var(--dot, #3b82f6);
+  border-radius: 50%;
+}
+
+.app__legend i:first-child {
+  margin-left: 0;
+}
+
+.app__legend i[data-status='success'] {
+  --dot: #16a34a;
+}
+
+.app__legend i[data-status='error'] {
+  --dot: var(--app-danger);
+}
+
+.app__legend i[data-status='skipped'] {
+  --dot: #9aa1ac;
+}
+
+.app__notice {
+  overflow: hidden;
+  margin-left: auto;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app__notice[data-tone='error'] {
+  color: var(--app-danger);
+}

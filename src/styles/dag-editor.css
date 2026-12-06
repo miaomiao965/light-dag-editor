@@ -1,0 +1,360 @@
+/*
+ * DAG 画布组件的样式。
+ * 使用前请先引入 React Flow 自己的样式：
+ *   import '@xyflow/react/dist/style.css'
+ *   import 'light-dag-editor/dist/light-dag-editor.css'
+ *
+ * 所有颜色都通过 .dag-editor 上的 CSS 变量定义，覆盖变量即可换肤。
+ */
+
+.dag-editor {
+  --dag-bg: #f7f8fa;
+  --dag-surface: #ffffff;
+  --dag-border: #e2e5ea;
+  --dag-text: #1f2329;
+  --dag-text-muted: #8b919c;
+  --dag-primary: #4f6bed;
+  --dag-edge: #a3adbd;
+  --dag-running: #3b82f6;
+  --dag-success: #16a34a;
+  --dag-error: #e5484d;
+  --dag-skipped: #9aa1ac;
+
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Roboto, sans-serif;
+  font-size: 13px;
+  color: var(--dag-text);
+  color-scheme: light;
+  background: var(--dag-bg);
+  border: 1px solid var(--dag-border);
+  border-radius: 10px;
+}
+
+.dag-editor,
+.dag-editor *,
+.dag-editor *::before,
+.dag-editor *::after {
+  box-sizing: border-box;
+}
+
+/* ----- 节点面板 ----- */
+
+.dag-palette {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 12px;
+  width: 228px;
+  padding: 14px 12px;
+  overflow-y: auto;
+  background: var(--dag-surface);
+  border-right: 1px solid var(--dag-border);
+}
+
+.dag-palette__title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--dag-text-muted);
+}
+
+.dag-palette__hint {
+  margin-top: -6px;
+  font-size: 12px;
+  color: var(--dag-text-muted);
+}
+
+.dag-palette__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dag-palette__item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  padding: 10px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: grab;
+  user-select: none;
+  background: var(--dag-surface);
+  border: 1px solid var(--dag-border);
+  border-radius: 8px;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    transform 0.15s;
+}
+
+.dag-palette__item:hover {
+  border-color: var(--dag-primary);
+  box-shadow: 0 2px 8px rgba(79, 107, 237, 0.16);
+  transform: translateY(-1px);
+}
+
+.dag-palette__item:active {
+  cursor: grabbing;
+  transform: translateY(0);
+}
+
+.dag-palette__item:focus-visible {
+  outline: 2px solid var(--dag-primary);
+  outline-offset: 2px;
+}
+
+.dag-palette__badge,
+.dag-node__badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--dag-accent);
+  border-radius: 7px;
+}
+
+.dag-palette__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.dag-palette__name {
+  font-weight: 600;
+}
+
+.dag-palette__desc {
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--dag-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dag-palette__empty {
+  font-size: 12px;
+  color: var(--dag-text-muted);
+}
+
+/* ----- 画布 ----- */
+
+.dag-editor__canvas {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* 拖拽节点经过画布时的高亮 */
+.dag-editor__canvas.is-drag-over::after {
+  position: absolute;
+  inset: 6px;
+  pointer-events: none;
+  content: '';
+  border: 2px dashed var(--dag-primary);
+  border-radius: 8px;
+}
+
+.dag-editor__empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  text-align: center;
+}
+
+.dag-editor__empty strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.dag-editor__empty div {
+  color: var(--dag-text-muted);
+}
+
+.dag-editor__hint {
+  /* 左边是缩放按钮、右边是小地图，提示条只占中间，放不下时显示省略号 */
+  max-width: calc(100% - 290px);
+  padding: 4px 12px;
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--dag-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 999px;
+}
+
+/* React Flow 的配色统一走这里的变量 */
+.dag-editor .react-flow {
+  --xy-edge-stroke: var(--dag-edge);
+  --xy-edge-stroke-selected: var(--dag-primary);
+  --xy-edge-stroke-width: 1.6;
+  --xy-connectionline-stroke: var(--dag-primary);
+  --xy-connectionline-stroke-width: 1.6;
+  --xy-handle-background-color: #fff;
+  --xy-handle-border-color: var(--dag-primary);
+  --xy-background-color: transparent;
+  --xy-background-pattern-dots-color: #cfd5de;
+  --xy-selection-background-color: rgba(79, 107, 237, 0.08);
+  --xy-selection-border: 1px dashed var(--dag-primary);
+  --xy-minimap-background-color: #fff;
+  --xy-minimap-mask-background-color: rgba(247, 248, 250, 0.7);
+  --xy-controls-button-background-color: #fff;
+  --xy-controls-button-color: var(--dag-text);
+  --xy-controls-button-border-color: var(--dag-border);
+  --xy-controls-button-background-color-hover: #f3f4f6;
+  --xy-controls-button-color-hover: var(--dag-primary);
+  --xy-attribution-background-color: rgba(255, 255, 255, 0.7);
+  font-family: inherit;
+}
+
+.dag-editor .react-flow__handle.dag-handle {
+  width: 12px;
+  height: 12px;
+  border-width: 2px;
+  transition: transform 0.12s;
+}
+
+.dag-editor .react-flow__handle-left.dag-handle {
+  transform: translate(-50%, -50%);
+}
+
+.dag-editor .react-flow__handle-right.dag-handle {
+  transform: translate(50%, -50%);
+}
+
+.dag-editor .react-flow__handle-left.dag-handle:hover,
+.dag-editor .react-flow__handle-left.dag-handle.connectingto {
+  transform: translate(-50%, -50%) scale(1.25);
+}
+
+.dag-editor .react-flow__handle-right.dag-handle:hover,
+.dag-editor .react-flow__handle-right.dag-handle.connectingfrom {
+  transform: translate(50%, -50%) scale(1.25);
+}
+
+.dag-editor .react-flow__minimap {
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.12);
+}
+
+/* ----- 节点 ----- */
+
+.dag-node {
+  width: 184px;
+  padding: 10px 12px 10px 14px;
+  background: var(--dag-surface);
+  border: 1px solid var(--dag-border);
+  border-left: 3px solid var(--dag-accent);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.dag-node[data-selected] {
+  border-color: var(--dag-primary);
+  box-shadow: 0 0 0 3px rgba(79, 107, 237, 0.18);
+}
+
+/* 运行状态：左侧色条变成状态色，并在运行中加上呼吸光圈 */
+.dag-node[data-status='running'] {
+  --dag-accent: var(--dag-running);
+  animation: dag-node-pulse 1.2s ease-in-out infinite;
+}
+
+.dag-node[data-status='success'] {
+  --dag-accent: var(--dag-success);
+}
+
+.dag-node[data-status='error'] {
+  --dag-accent: var(--dag-error);
+  box-shadow: 0 0 0 3px rgba(229, 72, 77, 0.16);
+}
+
+.dag-node[data-status='skipped'] {
+  --dag-accent: var(--dag-skipped);
+  opacity: 0.6;
+}
+
+@keyframes dag-node-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(59, 130, 246, 0);
+  }
+}
+
+.dag-node__header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.dag-node__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dag-node__status {
+  flex: none;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--dag-status);
+  background: color-mix(in srgb, var(--dag-status) 12%, #fff);
+  border-radius: 999px;
+}
+
+.dag-node__status[data-status] {
+  --dag-status: var(--dag-running);
+}
+
+.dag-node__status[data-status='success'] {
+  --dag-status: var(--dag-success);
+}
+
+.dag-node__status[data-status='error'] {
+  --dag-status: var(--dag-error);
+}
+
+.dag-node__status[data-status='skipped'] {
+  --dag-status: var(--dag-skipped);
+}
+
+.dag-node__meta {
+  margin-top: 6px;
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--dag-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
